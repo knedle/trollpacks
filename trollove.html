@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="description" content="Typy trollů dle postoje/chování – přehled ofenzivních a defenzivních typů dezinformátorů.">
+  <meta charset="utf-8">
+<meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width">
+  <title>Typy internetových trollů</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<style>
+body {
+  font-family: sans-serif;
+  padding: 16px;
+}
+
+#capture { width: 500px; padding: 12px 16px; }
+#captureFull { width: 510px; padding: 16px; background: #fff; }
+
+h2 {
+  font-size: 1.1em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.section-heading {
+  font-weight: bold;
+  font-size: 0.95em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 2px solid #333;
+  margin: 14px 0 8px 0;
+  padding-bottom: 3px;
+}
+
+.troll-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  color: black;
+}
+
+.troll-item input[type="checkbox"] {
+  margin-top: 3px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.troll-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.troll-name {
+  font-weight: bold;
+}
+
+.troll-desc {
+  font-size: 0.88em;
+  color: #555;
+  margin-top: 1px;
+}
+
+.troll-item.checked {
+  color: red;
+}
+
+.troll-item.checked .troll-desc {
+  color: #c00;
+}
+
+p.buttons {
+  margin-top: 16px;
+}
+
+input[type="button"] {
+  margin-right: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+  <div id="captureFull">
+    <h2>Typy trollů dle postoje/chování:</h2>
+    <div id="capture">
+
+      <div class="section-heading">Trollové ofenzivní</div>
+
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Provokatér / agresor</span>
+          <span class="troll-desc">Sprosto útočí extrémními názory, nadávkami; cílem vyprovokovat hádky a emoce.</span>
+        </span>
+      </label>
+
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Alarmista (fearmonger)</span>
+          <span class="troll-desc">Šíří paniku (např. falešné krize, katastrofy) pro strach a paralýzu.</span>
+        </span>
+      </label>
+
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Astro-turfer</span>
+          <span class="troll-desc">Napodobuje masovou podporu konspiracím, aby vytvořil dojem organického trendu.</span>
+        </span>
+      </label>
+
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Satirik / zesměšňovatel</span>
+          <span class="troll-desc">Memy, ironie pro zesměšnění faktů a autorit.</span>
+        </span>
+      </label>
+
+      <div class="section-heading">Trollové defenzivní</div>
+
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Odváděč (off-topic)</span>
+          <span class="troll-desc">Přihodí nesouvisející téma, aby zabránil racionální diskusi.</span>
+        </span>
+      </label>
+
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Skeptik / denyér</span>
+          <span class="troll-desc">Zpochybňuje či přímo popírá předkládané informace/fakta v diskuzi.</span>
+        </span>
+      </label>
+
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Falešný expert</span>
+          <span class="troll-desc">Předstírá autoritu pro zdánlivě "vyvážený" kontrapohled.</span>
+        </span>
+      </label>
+
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Koordinátor brigády</span>
+          <span class="troll-desc">Organizuje hromadné komentování pro "vyvážení" diskuze.</span>
+        </span>
+      </label>
+
+    </div>
+  </div>
+
+<p class="buttons">
+  <input type="button" id="downloadImg" value="generuj do obrázku" />
+  <input type="button" id="downloadImgFull" value="generuj do obrázku s nadpisem" />
+</p>
+<script src="https://code.jquery.com/jquery-3.1.0.js"></script>
+<a id="downloadLink"></a>
+
+<script>
+$(document).ready(function(){
+
+  $("input[type=checkbox]").on('change', function(){
+    var item = $(this).closest('.troll-item');
+    if ($(this).is(':checked')){
+      item.addClass('checked');
+    } else {
+      item.removeClass('checked');
+    }
+  });
+
+  $("#downloadImg").on('click', function() {
+    html2canvas(document.querySelector("#capture")).then(canvas => {
+      $('#downloadLink').attr('href', canvas.toDataURL("image/png"));
+      $('#downloadLink').attr('download', 'typy-trollu.png');
+      $('#downloadLink')[0].click();
+    });
+  });
+
+  $("#downloadImgFull").on('click', function() {
+    html2canvas(document.querySelector("#captureFull")).then(canvas => {
+      $('#downloadLink').attr('href', canvas.toDataURL("image/png"));
+      $('#downloadLink').attr('download', 'typy-trollu-full.png');
+      $('#downloadLink')[0].click();
+    });
+  });
+
+});
+</script>
+
+</body>
+</html>
