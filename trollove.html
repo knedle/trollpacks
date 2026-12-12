@@ -87,7 +87,19 @@ h2 {
   gap: 8px;
 }
 
-.examples a,
+.examples .ex {
+  display: flex;
+  flex-direction: column;
+  width: 120px;
+}
+
+.examples .ex .src {
+  font-size: 0.75em;
+  color: #555;
+  margin-top: 2px;
+}
+
+.examples .thumb,
 .examples .empty {
   display: block;
   width: 120px;
@@ -106,7 +118,7 @@ h2 {
   display: block;
 }
 
-.examples a:hover {
+.examples .thumb:hover {
   border-color: #333;
 }
 
@@ -141,7 +153,10 @@ input[type="button"] {
   <!--
     Ukázky: obrázky patří do složky img/trollove/ a vkládají se do <div class="examples">
     u daného typu, max. 3 na typ, např.:
-      <a href="img/trollove/skeptik-1.jpg" target="_blank"><img src="img/trollove/skeptik-1.jpg" alt="Skeptik – ukázka 1"></a>
+      <span class="ex">
+        <a class="thumb" href="img/trollove/skeptik-1.png" target="_blank"><img src="img/trollove/skeptik-1.png" alt="Skeptik – ukázka 1"></a>
+        <a class="src" href="https://x.com/..." target="_blank" rel="noopener">zdroj</a>
+      </span>
     Volná místa do 3 se doplní automaticky jako prázdné rámečky.
   -->
   <div id="captureFull">
@@ -221,7 +236,10 @@ input[type="button"] {
           </span>
         </label>
         <div class="examples">
-          <a href="img/trollove/skeptik-1.png" target="_blank"><img src="img/trollove/skeptik-1.png" alt="Skeptik – ukázka 1"></a>
+          <span class="ex">
+            <a class="thumb" href="img/trollove/skeptik-1.png" target="_blank"><img src="img/trollove/skeptik-1.png" alt="Skeptik – ukázka 1"></a>
+            <a class="src" href="https://x.com/eva_magdalena1/status/2131708143789027778" target="_blank" rel="noopener">zdroj</a>
+          </span>
         </div>
       </div>
 
@@ -264,7 +282,7 @@ $(document).ready(function(){
 
   // doplnit prázdné rámečky do 3 ukázek
   $(".examples").each(function(){
-    var missing = 3 - $(this).children("a").length;
+    var missing = 3 - $(this).children(".ex").length;
     for (var i = 0; i < missing; i++) {
       $(this).append('<span class="empty"></span>');
     }
