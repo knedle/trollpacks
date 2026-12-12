@@ -14,8 +14,8 @@ body {
   padding: 16px;
 }
 
-#capture { padding: 12px 16px; }
-#captureFull { padding: 16px; background: #fff; }
+#capture { width: 500px; padding: 12px 16px; }
+#captureFull { width: 510px; padding: 16px; background: #fff; }
 
 h2 {
   font-size: 1.1em;
@@ -34,20 +34,11 @@ h2 {
   padding-bottom: 3px;
 }
 
-/* řádek = typ trolla vlevo, ukázky vpravo */
-.troll-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 8px;
-}
-
 .troll-item {
-  width: 500px;
-  flex-shrink: 0;
   display: flex;
   align-items: flex-start;
   gap: 8px;
+  margin-bottom: 8px;
   cursor: pointer;
   color: black;
 }
@@ -81,63 +72,6 @@ h2 {
   color: #c00;
 }
 
-/* ukázky */
-.examples {
-  display: flex;
-  gap: 8px;
-}
-
-.examples .ex {
-  display: flex;
-  flex-direction: column;
-  width: 120px;
-}
-
-.examples .ex .src {
-  font-size: 0.75em;
-  color: #555;
-  margin-top: 2px;
-}
-
-.examples .thumb,
-.examples .empty {
-  display: block;
-  width: 120px;
-  height: 80px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  overflow: hidden;
-  background: #f5f5f5;
-}
-
-.examples img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: left top;
-  display: block;
-}
-
-.examples .thumb:hover {
-  border-color: #333;
-}
-
-.examples .empty {
-  border-style: dashed;
-  background: none;
-}
-
-/* při generování obrázku ukázky skryjeme a vrátíme původní šířku */
-.capturing .examples { display: none; }
-.capturing #capture { width: 500px; }
-.capturing #captureFull { width: 510px; }
-
-@media (max-width: 900px) {
-  .troll-row { flex-direction: column; gap: 4px; }
-  .troll-item { width: auto; }
-  .examples { margin-left: 24px; }
-}
-
 p.buttons {
   margin-top: 16px;
 }
@@ -147,125 +81,139 @@ input[type="button"] {
   padding: 6px 12px;
   cursor: pointer;
 }
+/* dvousloupcové rozložení: vlevo formulář, vpravo ukázky */
+.layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.col-form { flex-shrink: 0; }
+
+.col-examples {
+  flex: 1;
+  min-width: 320px;
+  max-width: 1100px;
+  padding-top: 16px;
+}
+
+.ex-block { margin-bottom: 20px; }
+
+.ex-block h3 {
+  font-size: 0.95em;
+  margin: 0 0 6px 0;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #ccc;
+}
+
+.ex-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ex-list:empty::after {
+  content: "zatím bez ukázek";
+  font-size: 0.85em;
+  color: #999;
+  font-style: italic;
+}
+
+.ex {
+  display: flex;
+  flex-direction: column;
+  max-width: 340px;
+}
+
+.ex img {
+  max-width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  display: block;
+}
+
+.ex .src {
+  font-size: 0.8em;
+  color: #555;
+  margin-top: 3px;
+}
 </style>
 </head>
 <body>
-  <!--
-    Ukázky: obrázky patří do složky img/trollove/ a vkládají se do <div class="examples">
-    u daného typu, max. 3 na typ, např.:
-      <span class="ex">
-        <a class="thumb" href="img/trollove/skeptik-1.png" target="_blank"><img src="img/trollove/skeptik-1.png" alt="Skeptik – ukázka 1"></a>
-        <a class="src" href="https://x.com/..." target="_blank" rel="noopener">zdroj</a>
-      </span>
-    Volná místa do 3 se doplní automaticky jako prázdné rámečky.
-  -->
+<div class="layout">
+  <div class="col-form">
   <div id="captureFull">
     <h2>Typy trollů dle postoje/chování:</h2>
     <div id="capture">
 
       <div class="section-heading">Trollové ofenzivní</div>
 
-      <div class="troll-row">
-        <label class="troll-item">
-          <input type="checkbox">
-          <span class="troll-text">
-            <span class="troll-name">Provokatér / agresor</span>
-            <span class="troll-desc">Sprosto útočí extrémními názory, nadávkami; cílem vyprovokovat hádky a emoce.</span>
-          </span>
-        </label>
-        <div class="examples">
-        </div>
-      </div>
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Provokatér / agresor</span>
+          <span class="troll-desc">Sprosto útočí extrémními názory, nadávkami; cílem vyprovokovat hádky a emoce.</span>
+        </span>
+      </label>
 
-      <div class="troll-row">
-        <label class="troll-item">
-          <input type="checkbox">
-          <span class="troll-text">
-            <span class="troll-name">Alarmista (fearmonger)</span>
-            <span class="troll-desc">Šíří paniku (např. falešné krize, katastrofy) pro strach a paralýzu.</span>
-          </span>
-        </label>
-        <div class="examples">
-        </div>
-      </div>
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Alarmista (fearmonger)</span>
+          <span class="troll-desc">Šíří paniku (např. falešné krize, katastrofy) pro strach a paralýzu.</span>
+        </span>
+      </label>
 
-      <div class="troll-row">
-        <label class="troll-item">
-          <input type="checkbox">
-          <span class="troll-text">
-            <span class="troll-name">Astro-turfer</span>
-            <span class="troll-desc">Napodobuje masovou podporu konspiracím, aby vytvořil dojem organického trendu.</span>
-          </span>
-        </label>
-        <div class="examples">
-        </div>
-      </div>
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Astro-turfer</span>
+          <span class="troll-desc">Napodobuje masovou podporu konspiracím, aby vytvořil dojem organického trendu.</span>
+        </span>
+      </label>
 
-      <div class="troll-row">
-        <label class="troll-item">
-          <input type="checkbox">
-          <span class="troll-text">
-            <span class="troll-name">Satirik / zesměšňovatel</span>
-            <span class="troll-desc">Memy, ironie pro zesměšnění faktů a autorit.</span>
-          </span>
-        </label>
-        <div class="examples">
-        </div>
-      </div>
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Satirik / zesměšňovatel</span>
+          <span class="troll-desc">Memy, ironie pro zesměšnění faktů a autorit.</span>
+        </span>
+      </label>
 
       <div class="section-heading">Trollové defenzivní</div>
 
-      <div class="troll-row">
-        <label class="troll-item">
-          <input type="checkbox">
-          <span class="troll-text">
-            <span class="troll-name">Odváděč (off-topic)</span>
-            <span class="troll-desc">Přihodí nesouvisející téma, aby zabránil racionální diskusi.</span>
-          </span>
-        </label>
-        <div class="examples">
-        </div>
-      </div>
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Odváděč (off-topic)</span>
+          <span class="troll-desc">Přihodí nesouvisející téma, aby zabránil racionální diskusi.</span>
+        </span>
+      </label>
 
-      <div class="troll-row">
-        <label class="troll-item">
-          <input type="checkbox">
-          <span class="troll-text">
-            <span class="troll-name">Skeptik / denyér</span>
-            <span class="troll-desc">Zpochybňuje či přímo popírá předkládané informace/fakta v diskuzi.</span>
-          </span>
-        </label>
-        <div class="examples">
-          <span class="ex">
-            <a class="thumb" href="img/trollove/skeptik-1.png" target="_blank"><img src="img/trollove/skeptik-1.png" alt="Skeptik – ukázka 1"></a>
-            <a class="src" href="https://x.com/eva_magdalena1/status/2131708143789027778" target="_blank" rel="noopener">zdroj</a>
-          </span>
-        </div>
-      </div>
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Skeptik / denyér</span>
+          <span class="troll-desc">Zpochybňuje či přímo popírá předkládané informace/fakta v diskuzi.</span>
+        </span>
+      </label>
 
-      <div class="troll-row">
-        <label class="troll-item">
-          <input type="checkbox">
-          <span class="troll-text">
-            <span class="troll-name">Falešný expert</span>
-            <span class="troll-desc">Předstírá autoritu pro zdánlivě "vyvážený" kontrapohled.</span>
-          </span>
-        </label>
-        <div class="examples">
-        </div>
-      </div>
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Falešný expert</span>
+          <span class="troll-desc">Předstírá autoritu pro zdánlivě "vyvážený" kontrapohled.</span>
+        </span>
+      </label>
 
-      <div class="troll-row">
-        <label class="troll-item">
-          <input type="checkbox">
-          <span class="troll-text">
-            <span class="troll-name">Koordinátor brigády</span>
-            <span class="troll-desc">Organizuje hromadné komentování pro "vyvážení" diskuze.</span>
-          </span>
-        </label>
-        <div class="examples">
-        </div>
-      </div>
+      <label class="troll-item">
+        <input type="checkbox">
+        <span class="troll-text">
+          <span class="troll-name">Koordinátor brigády</span>
+          <span class="troll-desc">Organizuje hromadné komentování pro "vyvážení" diskuze.</span>
+        </span>
+      </label>
 
     </div>
   </div>
@@ -274,19 +222,68 @@ input[type="button"] {
   <input type="button" id="downloadImg" value="generuj do obrázku" />
   <input type="button" id="downloadImgFull" value="generuj do obrázku s nadpisem" />
 </p>
+  </div>
+
+  <div class="col-examples">
+    <!--
+      Ukázky (max. 3 na typ): obrázek ulož do img/trollove/ a do <div class="ex-list"> daného typu vlož:
+        <div class="ex">
+          <a href="img/trollove/NAZEV.png" target="_blank"><img src="img/trollove/NAZEV.png" alt="…"></a>
+          <a class="src" href="URL-ZDROJE" target="_blank" rel="noopener">zdroj</a>
+        </div>
+    -->
+    <h2>Ukázky příspěvků</h2>
+    <div class="ex-block">
+      <h3>Provokatér / agresor</h3>
+      <div class="ex-list"></div>
+    </div>
+
+    <div class="ex-block">
+      <h3>Alarmista (fearmonger)</h3>
+      <div class="ex-list"></div>
+    </div>
+
+    <div class="ex-block">
+      <h3>Astro-turfer</h3>
+      <div class="ex-list"></div>
+    </div>
+
+    <div class="ex-block">
+      <h3>Satirik / zesměšňovatel</h3>
+      <div class="ex-list"></div>
+    </div>
+
+    <div class="ex-block">
+      <h3>Odváděč (off-topic)</h3>
+      <div class="ex-list"></div>
+    </div>
+
+    <div class="ex-block">
+      <h3>Skeptik / denyér</h3>
+      <div class="ex-list">
+        <div class="ex">
+          <a href="img/trollove/skeptik-1.png" target="_blank"><img src="img/trollove/skeptik-1.png" alt="Skeptik – ukázka 1"></a>
+          <a class="src" href="https://x.com/eva_magdalena1/status/2131708143789027778" target="_blank" rel="noopener">zdroj</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ex-block">
+      <h3>Falešný expert</h3>
+      <div class="ex-list"></div>
+    </div>
+
+    <div class="ex-block">
+      <h3>Koordinátor brigády</h3>
+      <div class="ex-list"></div>
+    </div>
+  </div>
+</div>
 <script src="https://code.jquery.com/jquery-3.1.0.js"></script>
 <a id="downloadLink"></a>
 
 <script>
 $(document).ready(function(){
-
-  // doplnit prázdné rámečky do 3 ukázek
-  $(".examples").each(function(){
-    var missing = 3 - $(this).children(".ex").length;
-    for (var i = 0; i < missing; i++) {
-      $(this).append('<span class="empty"></span>');
-    }
-  });
 
   $("input[type=checkbox]").on('change', function(){
     var item = $(this).closest('.troll-item');
@@ -297,22 +294,20 @@ $(document).ready(function(){
     }
   });
 
-  function capture(selector, filename) {
-    $('body').addClass('capturing');
-    html2canvas(document.querySelector(selector)).then(canvas => {
-      $('body').removeClass('capturing');
-      $('#downloadLink').attr('href', canvas.toDataURL("image/png"));
-      $('#downloadLink').attr('download', filename);
-      $('#downloadLink')[0].click();
-    }, () => $('body').removeClass('capturing'));
-  }
-
   $("#downloadImg").on('click', function() {
-    capture("#capture", 'typy-trollu.png');
+    html2canvas(document.querySelector("#capture")).then(canvas => {
+      $('#downloadLink').attr('href', canvas.toDataURL("image/png"));
+      $('#downloadLink').attr('download', 'typy-trollu.png');
+      $('#downloadLink')[0].click();
+    });
   });
 
   $("#downloadImgFull").on('click', function() {
-    capture("#captureFull", 'typy-trollu-full.png');
+    html2canvas(document.querySelector("#captureFull")).then(canvas => {
+      $('#downloadLink').attr('href', canvas.toDataURL("image/png"));
+      $('#downloadLink').attr('download', 'typy-trollu-full.png');
+      $('#downloadLink')[0].click();
+    });
   });
 
 });
